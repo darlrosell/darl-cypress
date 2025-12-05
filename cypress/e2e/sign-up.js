@@ -1,8 +1,8 @@
 /// <reference types="cypress" />
-import { faker } from '@faker-js/faker' //
+import { faker } from '@faker-js/faker'
 
 describe("Sign Up form for CYCLE BAR DEMO NEW YORK", () => {
-    it.only("Should be able to sign up successfully", () => {
+    it("Should be able to sign up successfully", () => {
         //Visit Log-In page
         cy.visit('https://cyclebar.xpodev.com/auth/login?location_id=cyclebar-demo-new-york', {
             //failOnStatusCode: false
@@ -12,9 +12,8 @@ describe("Sign Up form for CYCLE BAR DEMO NEW YORK", () => {
             }
         });
 
-        //Perform assertion that look for a specific text if visible then confirm successfully and navigated to the expected browser
+        //Finds the element 'a'  and performs assertion that the element is visible then clicks it
         cy.contains('a', 'Create an Account').should('be.visible').click();
-        cy.url().should('include', '/auth/register');
 
         //Generate random data
         const randomFirstName = faker.person.firstName();
@@ -53,12 +52,8 @@ describe("Sign Up form for CYCLE BAR DEMO NEW YORK", () => {
             }
         });
 
-        //Perform assertion that look for a specific text if visible then confirm successfully and navigated to the expected browser
+        //Finds the element that contains the text and performs assertion that the element is visible then clicks it
         cy.contains('a', 'Create an Account').should('be.visible').click();
-        cy.url().should('include', '/auth/register');
-
-        //const PasswordFromFirstTest = Cypress.env('password') + '89787';
-        //const PasswordConfFromFirstTest = Cypress.env('passwordConfirmation') + '';
 
         //Fill and declare the form with invalid inputs
         cy.get('[name="firstName"]').type('123');

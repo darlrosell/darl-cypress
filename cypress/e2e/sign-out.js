@@ -1,7 +1,7 @@
 /// <reference types="cypress" />
 
 describe("Sign In form for CYCLE BAR DEMO NEW YORK", () => {
-    it.only("Should be able to sign in and sign out successfully", () => {
+    it("Should be able to sign in and sign out successfully", () => {
         //Log in page
         cy.visit('https://cyclebar.xpodev.com/auth/login?location_id=cyclebar-demo-new-york', {
             //failOnStatusCode: false
@@ -13,7 +13,7 @@ describe("Sign In form for CYCLE BAR DEMO NEW YORK", () => {
 
         //Define credentials
         const signInEmail = 'kwachie+xpcyp1@foxholeqa.com'; 
-        const signInPassword = 'w4ndaMcyp';
+        const signInPassword = 'upW4nda225';
 
         //Perform sign in
         cy.get('[name="email"]').type(signInEmail);
